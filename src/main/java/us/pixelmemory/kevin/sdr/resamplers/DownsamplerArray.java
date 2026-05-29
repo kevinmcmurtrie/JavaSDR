@@ -1,6 +1,7 @@
 package us.pixelmemory.kevin.sdr.resamplers;
 
 import java.awt.Color;
+import java.util.Arrays;
 
 import us.pixelmemory.kevin.sdr.FloatArrayConsumer;
 import us.pixelmemory.kevin.sdr.IQVisualizer;
@@ -13,7 +14,7 @@ public class DownsamplerArray<T extends Throwable> implements FloatArrayConsumer
 
 	private static final class Accumulator<T extends Throwable> extends AccumulatorBase implements FloatArrayConsumer<T> {
 		private final FloatArrayConsumer<T> out;
-		final int elementCount;
+		private final int elementCount;
 		private final float[] acc;
 		private float sum = 0f;
 
@@ -44,6 +45,7 @@ public class DownsamplerArray<T extends Throwable> implements FloatArrayConsumer
 					}
 					out.accept(acc);
 				} finally {
+					Arrays.fill(acc, 0);
 					for (int i = 0; i < elementCount; ++i) {
 						acc[i] = 0;
 					}
