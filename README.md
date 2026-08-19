@@ -6,5 +6,6 @@ Early learning on software defined radios.  I hope for this to someday be used t
 - Broadcast FM Stereo is working
   - RDS is somewhat working but the phase lock needs updating to reduce jitter.
 - Broadcast AM with synchronous decoding works.  AM stereo should be trivial if I ever find such a station for testing.
+- Project is currently being refactored to be more modular and ready to become a streaming application.
 
 Hey, SDRPlay.  Document the damn API for your nRSP-ST.
