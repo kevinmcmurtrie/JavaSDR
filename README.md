@@ -1,4 +1,4 @@
-# JavaSDR
+# THIS HAS MOVED TO https://gitlab.com/kmcmurtrie/JavaSDR
 Playing around with SDR code in Java
 
 Early learning on software defined radios.  I hope for this to someday be used to build streaming media server or media device.  It's a bit hacky and experimental now.
