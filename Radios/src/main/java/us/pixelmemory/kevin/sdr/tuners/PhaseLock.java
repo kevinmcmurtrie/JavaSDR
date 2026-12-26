@@ -9,7 +9,7 @@ import us.pixelmemory.kevin.sdr.iirfilters.RCLowPass;
 import us.pixelmemory.kevin.sdr.iirfilters.RCLowPassIQ;
 
 public class PhaseLock implements PhaseTunerLock {
-	private static final boolean enableDebug = false;
+	private static final boolean enableDebug = true;
 	private static final boolean liveDebug = false;
 	private final boolean debug;
 	private final IQVisualizer vis;
@@ -23,7 +23,6 @@ public class PhaseLock implements PhaseTunerLock {
 
 	private final RCLowPass frequencyAft;
 	private float phaseAft = 0;
-	private int currentPoint = 0;
 	private final Clock clock;
 
 	private final RCLowPassIQ errorFastLowPass;
@@ -47,10 +46,11 @@ public class PhaseLock implements PhaseTunerLock {
 		this.clock= clock;
 		this.tauCyclesPerSample = tauCyclesPerSample;
 		aftLimit = (float) (frequencyLimit * Math.TAU / sampleRate);
-		this.debug = debug;
 		errorSlowLowPass = new RCLowPassIQ(sampleRate, 2 / aftFractionalSpeed);
 		errorFastLowPass = new RCLowPassIQ(sampleRate, 0.8 / aftFractionalSpeed);
 		frequencyAft = new RCLowPass(sampleRate, 1 / aftFractionalSpeed);
+		
+		this.debug = debug;
 		vis = (enableDebug && debug) ? new IQVisualizer() : null;
 		if (enableDebug && !liveDebug && debug) {
 			vis.syncOnColor(Color.orange);
@@ -154,7 +154,6 @@ public class PhaseLock implements PhaseTunerLock {
 
 		if (enableDebug && debug) {
 			vis.drawIQ(Color.red, src);
-			vis.drawAnalog(Color.gray, currentPoint);
 			vis.drawAnalog(Color.cyan, 1000*frequencyError/tauCyclesPerSample);
 			vis.drawAnalog(Color.orange,phaseAft / tauCyclesPerSample);
 			vis.drawAnalog(Color.pink, 0.1f*(aft / tauCyclesPerSample));
@@ -174,12 +173,6 @@ public class PhaseLock implements PhaseTunerLock {
 		return clock.getClock();
 	}
 
-	/**
-	 * @return Constellation point of the last tuned currentPoint
-	 */
-	public int getLastPoint() {
-		return currentPoint;
-	}
 
 	@Override
 	public float getPhase() {
